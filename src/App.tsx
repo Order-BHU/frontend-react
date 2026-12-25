@@ -1,7 +1,7 @@
 import "./App.css";
 import "./index.css";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import { useEffect, Suspense, lazy } from "react";
+import { useEffect, Suspense, lazy, type ReactNode } from "react";
 import LandingPage from "./pages/Landingpage";
 import { LoadingSpinner } from "./components/LazyWrapper";
 
@@ -25,6 +25,8 @@ const ContactList = lazy(() => import("./pages/ContactList/ContactList"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const TermsOfService = lazy(() => import("./pages/TermsOfService"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const AppLink = lazy(() => import("./pages/CommunityApp/AppLink"));
+const DeleteAccount = lazy(() => import("./pages/CommunityApp/DeleteAccount"));
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
@@ -34,8 +36,13 @@ import ToastAutoDismiss from "./components/dismisstoast"; //handles dismissing t
 import { waveform, orbit } from "ldrs";
 import Header from "./components/header";
 import Footer from "./components/footer";
+import { COMMUNITY_APP_PATHS } from "./constants/communityApp";
 import CountDownRedirect from "@/pages/ClosedPage/components/countdownRedirect";
 //import MobileAppDownloadModal from "./components/MobileAppDownloadModal";
+
+/** The app's own pages leave out this site's menu, because its sign-in is a different account. */
+const SiteOnly = ({ children }: { children: ReactNode }) =>
+  COMMUNITY_APP_PATHS.test(useLocation().pathname) ? null : <>{children}</>;
 
 function App() {
   waveform.register();
@@ -62,7 +69,9 @@ function App() {
       <BrowserRouter future={{ v7_relativeSplatPath: true }}>
         <QueryClientProvider client={queryClient}>
           <ScrollToTop />
-          <Header />
+          <SiteOnly>
+            <Header />
+          </SiteOnly>
           {/* <MobileAppDownloadModal /> */}
           <CountDownRedirect>
             <Suspense fallback={<LoadingSpinner />}>
@@ -137,12 +146,24 @@ function App() {
                 ></Route>
 
                 <Route path="/drone-delivery" element={<DronePitch />}></Route>
+
+                {/* Links the Order app opens by itself, for people without it */}
+                <Route path="/c/:tag" element={<AppLink />}></Route>
+                <Route path="/invite/:token" element={<AppLink />}></Route>
+                <Route path="/orders/:reference" element={<AppLink />}></Route>
+                <Route path="/billing/*" element={<AppLink />}></Route>
+                <Route
+                  path="/delete-account"
+                  element={<DeleteAccount />}
+                ></Route>
               </Routes>
             </Suspense>
           </CountDownRedirect>
           <ReactQueryDevtools />
         </QueryClientProvider>
-        <Footer />
+        <SiteOnly>
+          <Footer />
+        </SiteOnly>
       </BrowserRouter>
       {/* </ThemeProvider> */}
     </div>
