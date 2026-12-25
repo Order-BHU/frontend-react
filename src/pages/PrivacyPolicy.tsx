@@ -1,5 +1,9 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import {
+  COMMUNITY_SUPPORT_EMAIL,
+  COMMUNITY_SUPPORT_PHONE,
+} from "@/constants/communityApp";
 
 export default function PrivacyPolicy() {
   const fadeIn = {
@@ -18,7 +22,7 @@ export default function PrivacyPolicy() {
         <h1 className="text-4xl font-bold text-gray-900 mb-2">
           Privacy Policy
         </h1>
-        <p className="text-gray-600 mb-8">Last updated: January 9, 2026</p>
+        <p className="text-gray-600 mb-8">Last updated: December 25, 2026</p>
 
         <div className="bg-white rounded-lg shadow-sm p-8 space-y-8">
           <section>
@@ -28,7 +32,9 @@ export default function PrivacyPolicy() {
             <p className="text-gray-700 leading-relaxed">
               This Privacy Policy explains how we collect, use, disclose, and
               safeguard your information when you use our food delivery
-              platform, including our website and mobile applications.
+              platform, including our website and mobile applications. The
+              Order app for communities (marked &quot;For Community&quot;) has
+              its own section, 14, which comes first where the two differ.
             </p>
           </section>
 
@@ -262,7 +268,12 @@ export default function PrivacyPolicy() {
             <ul className="list-disc list-inside space-y-2 text-gray-700">
               <li>Right to access your personal information</li>
               <li>Right to correct inaccurate data</li>
-              <li>Right to delete your account and associated data</li>
+              <li>
+                Right to{" "}
+                <Link className="underline" to="/delete-account">
+                  delete your account and associated data
+                </Link>
+              </li>
               <li>Right to export your data</li>
               <li>Right to opt-out of marketing communications</li>
               <li>Right to restrict data processing</li>
@@ -313,7 +324,86 @@ export default function PrivacyPolicy() {
 
           <section>
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
-              14. Contact Us
+              14. The Order App for Communities
+            </h2>
+            <div className="space-y-4 text-gray-700 leading-relaxed">
+              <p>
+                The Order app connects customers, shops, riders and the managers
+                who run delivery in a community. Its accounts are separate from
+                accounts on this website.
+              </p>
+              <ul className="list-disc list-inside space-y-2">
+                <li>
+                  <strong>Customers&apos; location:</strong> Used while the app
+                  is open, only if you allow it, to find your community and set
+                  delivery points. You can type an address instead.
+                </li>
+                <li>
+                  <strong>Riders&apos; location:</strong> Collected from when you
+                  go online until you go offline, including when the app is
+                  closed or not in use. A notification shows the whole time.
+                  It is used to offer you jobs nearby and to show your position
+                  to the community manager, and to the customer and shop of an
+                  order you are delivering. The route of each delivery is kept
+                  for 30 days.
+                </li>
+                <li>
+                  <strong>What others see about customers:</strong> A shop sees
+                  your first name. Your rider sees your name, the delivery
+                  addresses and, until the order is finished, the phone numbers
+                  given for it. The manager of a community you join sees your
+                  name, email address, phone number and orders there.
+                </li>
+                <li>
+                  <strong>What others see about shops and riders:</strong> A
+                  shop&apos;s name, address, phone number and photos are shown to
+                  everyone in its communities. A rider&apos;s name, photo, vehicle
+                  and plate number are shown to the customer and shop of each
+                  order, and their phone number until it is finished. Managers
+                  see the contact details of the shops and riders in their
+                  community.
+                </li>
+                <li>
+                  <strong>Payments:</strong> Paystack takes card payments. We
+                  never see your full card number. Bank account numbers of
+                  shops, riders and communities are stored encrypted.
+                </li>
+                <li>
+                  <strong>Companies that help us run it:</strong> Paystack
+                  (payments), Google Firebase (phone notifications), Google Maps
+                  (maps), Cloudinary (photos), Brevo (email), Cloudflare and
+                  DigitalOcean (hosting).
+                </li>
+                <li>
+                  <strong>No adverts or tracking:</strong> The app has no
+                  adverts and no advertising trackers, and we don&apos;t sell
+                  your information.
+                </li>
+                <li>
+                  <strong>Deleting your account:</strong> You can do it in the
+                  app, and it happens straight away.{" "}
+                  <Link className="underline" to="/delete-account">
+                    See what is deleted and what we keep
+                  </Link>
+                  .
+                </li>
+              </ul>
+              <p>
+                For questions about the app, email{" "}
+                <a
+                  className="underline"
+                  href={`mailto:${COMMUNITY_SUPPORT_EMAIL}`}
+                >
+                  {COMMUNITY_SUPPORT_EMAIL}
+                </a>{" "}
+                or call {COMMUNITY_SUPPORT_PHONE}.
+              </p>
+            </div>
+          </section>
+
+          <section>
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+              15. Contact Us
             </h2>
             <p className="text-gray-700 leading-relaxed">
               If you have questions about this Privacy Policy or our privacy

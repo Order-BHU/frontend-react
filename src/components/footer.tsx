@@ -149,6 +149,12 @@ const Footer = () => {
                 Terms
               </Link>
               <Link
+                to="/delete-account"
+                className="text-xs text-gray-500 hover:text-blue-600"
+              >
+                Delete account
+              </Link>
+              <Link
                 to="/cookies"
                 className="text-xs text-gray-500 hover:text-blue-600"
               >
